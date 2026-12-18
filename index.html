@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore – Nettbutikk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>TechStore</h1>
+    <nav>
+      <a href="#">Hjem</a>
+      <a href="#">Produkter</a>
+      <a href="#cart">Handlekurv (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Våre produkter</h2>
+
+    <input
+  type="text"
+  id="searchInput"
+  placeholder="Søk etter produkter..."
+  oninput="searchProducts()"
+>
+
+
+
+<select id="categoryFilter" onchange="filterProducts()">
+  <option value="all">Alle kategorier</option>
+  <option value="Lyd">Lyd</option>
+  <option value="Tilbehør">Tilbehør</option>
+  <option value="Skjerm">Skjerm</option>
+</select>
+
+
+
+<select id="sortFilter" onchange="sortProducts()">
+  <option value="default">Standard sortering</option>
+  <option value="low">Laveste pris først</option>
+  <option value="high">Høyeste pris først</option>
+  <option value="name">Navn A–Å</option>
+</select>
+
+
+
+
+
+    <div id="products" class="product-grid">
+    </div>
+    <section id="cart">
+  <h2>Handlekurv</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal">Totalt: 0 kr</h3>
+</section>
+</main>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+<div id="productPopup" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <h2 id="popupName"></h2>
+    <p id="popupDescription"></p>
+    <p id="popupPrice"></p>
+  </div>
+</div>
